@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ordem Paranormal | Painel do Mestre</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="hero__tag">Sistema Ordem Paranormal RPG</p>
+        <h1>Painel do Mestre</h1>
+        <p>
+          Controle sessões presenciais, organize jogadores e consulte uma IA para criar cenas
+          imersivas no universo de Ordem Paranormal.
+        </p>
+        <div class="hero__actions">
+          <button class="primary" data-scroll="#players">Gerenciar jogadores</button>
+          <button class="ghost" data-scroll="#ai">Abrir assistente IA</button>
+        </div>
+      </div>
+      <div class="hero__card">
+        <h2>Status da sessão</h2>
+        <ul>
+          <li><span class="label">Local:</span> Sala de operações</li>
+          <li><span class="label">Clima:</span> Tempestade elétrica</li>
+          <li><span class="label">Ameaça:</span> Entidade em manifestação</li>
+        </ul>
+        <div class="session-actions">
+          <button class="secondary" id="toggle-darkness">Alternar luzes</button>
+          <button class="secondary" id="panic-mode">Modo pânico</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="players" class="section">
+        <div class="section__header">
+          <div>
+            <h2>Equipe de agentes</h2>
+            <p>Cadastre e acompanhe o status dos investigadores em campo.</p>
+          </div>
+          <button class="primary" id="add-player">Adicionar agente</button>
+        </div>
+        <div class="grid" id="player-grid"></div>
+      </section>
+
+      <section id="ai" class="section panel">
+        <div class="panel__content">
+          <h2>Assistente IA do Mestre</h2>
+          <p>
+            Peça opiniões rápidas para criar ganchos, evoluir cenas e gerar dicas para o grupo.
+          </p>
+          <div class="ai-controls">
+            <textarea
+              id="ai-input"
+              placeholder="Ex.: Gere três pistas para um ritual interrompido na Ordem Paranormal."
+              rows="5"
+            ></textarea>
+            <button class="primary" id="ai-submit">Consultar IA</button>
+          </div>
+          <div class="ai-output" id="ai-output">
+            <p class="muted">As sugestões aparecerão aqui.</p>
+          </div>
+        </div>
+        <div class="panel__sidebar">
+          <h3>Pedidos rápidos</h3>
+          <div class="chip-list">
+            <button class="chip">Gancho investigativo</button>
+            <button class="chip">Reviravolta macabra</button>
+            <button class="chip">NPC aliado</button>
+            <button class="chip">Evento de medo</button>
+          </div>
+          <div class="tips">
+            <h4>Outras ideias úteis</h4>
+            <ul>
+              <li>Registro de pistas e objetos coletados.</li>
+              <li>Agenda de sessões com lembretes.</li>
+              <li>Mapa de relações dos NPCs.</li>
+              <li>Checklist de ambientação (luzes, música, props).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sound" class="section">
+        <h2>Central de sons e trilhas</h2>
+        <p>Ative trilhas sonoras rápidas para controlar o clima durante a sessão.</p>
+        <div class="sound-grid">
+          <button class="sound" data-sound="suspense">Suspense silencioso</button>
+          <button class="sound" data-sound="ritual">Ritual sinistro</button>
+          <button class="sound" data-sound="action">Ação frenética</button>
+          <button class="sound" data-sound="quiet">Silêncio tenso</button>
+        </div>
+        <div class="sound-status" id="sound-status">Nenhuma trilha ativa.</div>
+      </section>
+
+      <section id="tools" class="section">
+        <h2>Ferramentas extras do mestre</h2>
+        <div class="extras">
+          <article>
+            <h3>Relógio de tensão</h3>
+            <p>Controle a escalada do medo com um cronômetro narrativo.</p>
+            <button class="secondary" id="tension-start">Iniciar tensão</button>
+            <span id="tension-timer">00:00</span>
+          </article>
+          <article>
+            <h3>Diário da Ordem</h3>
+            <p>Registre decisões e momentos marcantes para revisar na próxima sessão.</p>
+            <textarea id="session-notes" rows="4" placeholder="Escreva suas anotações..."></textarea>
+            <button class="secondary" id="save-notes">Salvar diário</button>
+            <span class="muted" id="notes-status">Nada salvo ainda.</span>
+          </article>
+          <article>
+            <h3>Cartas de pistas</h3>
+            <p>Sorteie uma pista rápida para ajudar improvisos.</p>
+            <button class="secondary" id="draw-clue">Sortear pista</button>
+            <p id="clue-output" class="muted">Nenhuma pista sorteada.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Painel do Mestre • Ordem Paranormal RPG • Desenvolvido para sessões presenciais.
+      </p>
+    </footer>
+
+    <dialog id="player-modal">
+      <form method="dialog" class="modal">
+        <h3>Novo agente</h3>
+        <label>
+          Nome
+          <input type="text" id="player-name" required />
+        </label>
+        <label>
+          Classe
+          <input type="text" id="player-role" placeholder="Ex.: Especialista" required />
+        </label>
+        <label>
+          Sanidade
+          <input type="number" id="player-sanity" value="60" min="0" max="100" />
+        </label>
+        <label>
+          Pontos de vida
+          <input type="number" id="player-health" value="30" min="0" max="100" />
+        </label>
+        <menu>
+          <button value="cancel" class="ghost" data-close>Cancelar</button>
+          <button class="primary" id="save-player">Salvar</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
